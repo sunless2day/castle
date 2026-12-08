@@ -1,33 +1,61 @@
-# Very minimal and dumb C++ project manager written in Rust. I took inspiration from Rust's own project manager: Cargo.
+# castle
+
+a very minimal and simple C++ project manager, kind of like cargo but for C++.
+
+it sets up a new C++23 project for you and wraps CMake so you don't have to type the same commands over and over.
+
+---
+
+## Requirements
+
+- the [Rust toolchain](https://rust-lang.org/tools/install/), to install castle itself
+- [CMake](https://cmake.org/) 3.20 or newer
+- [Clang](https://clang.llvm.org/) 18 or newer (needed for C++23)
 
 ---
 
 ## Installation
 
-Clone the repo on your machine:
+straight from the repo:
 
-```bash
-git clone https://github.com/sunless2day/Castle.git
+```sh
+cargo install --git https://github.com/sunless2day/Castle
 ```
 
-cd into the project directory:
+or clone it and install from your local copy:
 
-```bash
+```sh
+git clone https://github.com/sunless2day/Castle
 cd Castle
-```
-
-Install the binary with:
-
-```bash
 cargo install --path .
 ```
 
-Make sure Cargo's binary directory is added to your `PATH`:
+either way you get a binary called `castle` (make sure cargo's binary folder, usually `~/.cargo/bin`, is in your `$PATH`).
 
-```bash
-export PATH="$HOME/.cargo/bin:$PATH"
+---
+
+## Usage
+
+```sh
+castle new <project_name>   # create a new project
+castle build                # configure and build it with CMake
+castle run                  # run the built program
 ```
 
-After that, you can use `castle` from anywhere. It will show you the available options.
+`castle new hello` creates this:
+
+```text
+hello/
+├── .clangd
+├── CMakeLists.txt
+└── src/
+    └── main.cpp
+```
+
+`main.cpp` starts as a hello world using `std::println`, and `.clangd` sets `-std=c++23` so your editor doesn't complain about it.
+
+`castle build` and `castle run` work from anywhere inside the project, since castle looks for the nearest `CMakeLists.txt` going up from the current folder. the build output goes to `build/`.
+
+> `castle run` doesn't build anything, so run `castle build` first after changing your code.
 
 > **Note:** I do not expect this project to work on Windows machines or versions of Clang older than clang 18.
