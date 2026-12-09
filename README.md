@@ -8,7 +8,7 @@ it sets up a new C++23 project for you and wraps CMake so you don't have to type
 
 ## Requirements
 
-- the [Rust toolchain](https://rust-lang.org/tools/install/), to install castle itself
+- the [Rust toolchain](https://rustup.rs/), to install castle itself
 - [CMake](https://cmake.org/) 3.20 or newer
 - [Clang](https://clang.llvm.org/) 18 or newer (needed for C++23)
 
